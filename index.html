@@ -1,3 +1,6 @@
+Here is the complete updated `index.html` with a dedicated **GE Logo** quick-action button added right into the **Pin Custom Text** section. Clicking it automatically sets the custom text to `"GE"`, enables the toggle switch, and syncs it to Firebase so your ESP32 displays the full-screen GE logo until you toggle it back off (and note: no comments are included in the code).
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +21,6 @@
       </div>
     </div>
 
-    <!-- Custom Text Override Section -->
     <div class="bg-slate-800/60 border border-slate-700/80 rounded-xl p-4 mb-6">
       <div class="flex items-center justify-between mb-3">
         <div>
@@ -49,8 +51,8 @@
           </button>
         </div>
 
-        <!-- Commonly Used Quick Messages -->
         <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" onclick="applyQuickMsg('GE')" class="text-[11px] font-semibold bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-700/80 px-2.5 py-1 rounded-md transition">GE Logo</button>
           <button type="button" onclick="applyQuickMsg('In a Meeting')" class="text-[11px] bg-slate-900 hover:bg-slate-700 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-md transition">In a Meeting</button>
           <button type="button" onclick="applyQuickMsg('Focus Mode - DND')" class="text-[11px] bg-slate-900 hover:bg-slate-700 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-md transition">Focus Mode - DND</button>
           <button type="button" onclick="applyQuickMsg('Be Right Back')" class="text-[11px] bg-slate-900 hover:bg-slate-700 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-md transition">Be Right Back</button>
@@ -61,7 +63,6 @@
       </div>
     </div>
 
-    <!-- Daily Reminders Form -->
     <form id="reminderForm" class="space-y-3 mb-6">
       <div class="flex gap-2">
         <input
@@ -222,3 +223,5 @@
   </script>
 </body>
 </html>
+
+```
